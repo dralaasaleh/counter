@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TallyFlow - Premium Glassmorphic Counter App</title>
+  <meta name="description" content="A feature-rich, high-fidelity web-based Counter App featuring glassmorphism aesthetics, custom steps, and analytics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        <h1>TallyFlow</h1>
+      </div>
+      <div class="global-actions">
+        <button id="btn-toggle-sound" class="icon-btn" title="Toggle Sound">
+          <svg class="sound-on-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg class="sound-off-icon hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+        </button>
+        <button id="btn-export" class="icon-btn" title="Export JSON">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </button>
+        <button id="btn-import-trigger" class="icon-btn" title="Import JSON">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <input type="file" id="file-import" accept=".json" class="hidden">
+        <button id="btn-add-counter" class="primary-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Counter
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard-grid" id="counters-grid">
+      <!-- Dynamically generated counters go here -->
+    </main>
+  </div>
+
+  <!-- Settings / Create Modal -->
+  <div id="modal-settings" class="modal-backdrop hidden">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Configure Counter</h2>
+        <button class="close-btn" id="btn-close-settings">&times;</button>
+      </div>
+      <form id="form-settings" class="modal-form">
+        <input type="hidden" id="field-id">
+        <div class="form-group">
+          <label for="field-title">Counter Title</label>
+          <input type="text" id="field-title" required placeholder="e.g., Daily Coffee Intake">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="field-value">Current Value</label>
+            <input type="number" id="field-value" value="0">
+          </div>
+          <div class="form-group">
+            <label for="field-step">Step Size</label>
+            <input type="number" id="field-step" value="1" min="0.001" step="any">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="field-target">Target Goal (Optional)</label>
+            <input type="number" id="field-target" placeholder="No Target" min="1">
+          </div>
+          <div class="form-group">
+            <label for="field-min-limit">Min Limit (Optional)</label>
+            <input type="number" id="field-min-limit" placeholder="No Min">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Accent Color Presets</label>
+          <div class="color-presets">
+            <!-- Dynamically populated presets or hardcoded markup -->
+            <label class="color-preset" style="--preset-hue: 200;">
+              <input type="radio" name="colorHue" value="200" checked>
+              <span></span>
+            </label>
+            <label class="color-preset" style="--preset-hue: 260;">
+              <input type="radio" name="colorHue" value="260">
+              <span></span>
+            </label>
+            <label class="color-preset" style="--preset-hue: 330;">
+              <input type="radio" name="colorHue" value="330">
+              <span></span>
+            </label>
+            <label class="color-preset" style="--preset-hue: 15;">
+              <input type="radio" name="colorHue" value="15">
+              <span></span>
+            </label>
+            <label class="color-preset" style="--preset-hue: 140;">
+              <input type="radio" name="colorHue" value="140">
+              <span></span>
+            </label>
+            <label class="color-preset" style="--preset-hue: 45;">
+              <input type="radio" name="colorHue" value="45">
+              <span></span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="secondary-btn" id="btn-delete-counter">Delete Counter</button>
+          <div class="footer-right">
+            <button type="button" class="secondary-btn" id="btn-cancel-settings">Cancel</button>
+            <button type="submit" class="primary-btn">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- History & Analytics Modal -->
+  <div id="modal-history" class="modal-backdrop hidden">
+    <div class="modal-content glass-card modal-large">
+      <div class="modal-header">
+        <h2 id="history-modal-title">Counter History</h2>
+        <button class="close-btn" id="btn-close-history">&times;</button>
+      </div>
+      <div class="history-modal-body">
+        <div class="analytics-section">
+          <h3>Activity Trend</h3>
+          <div class="chart-container" id="history-chart-container">
+            <!-- Detailed dynamic SVG chart goes here -->
+          </div>
+          <div class="analytics-metrics">
+            <div class="metric-card">
+              <span class="metric-label">Total Increments</span>
+              <span class="metric-value" id="metric-total-increments">0</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Max Value Reached</span>
+              <span class="metric-value" id="metric-max-value">0</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Current Streak</span>
+              <span class="metric-value" id="metric-streak">0 days</span>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-section">
+          <h3>Activity Feed</h3>
+          <div class="timeline-container" id="history-timeline-list">
+            <!-- Timeline items go here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
